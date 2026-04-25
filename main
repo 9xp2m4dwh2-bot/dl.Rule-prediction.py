@@ -1,0 +1,20 @@
+import tensorflow as tf
+from tensorflow import keras
+import numpy as np
+# 데이터
+X = np.array([1, 2, 3, 4, 5, 6])
+y = np.array([1, 4, 9, 16, 25, 36])
+# 모델 만들기
+model = keras.Sequential([
+    keras.layers.Dense(64, activation='relu', input_shape=[1]),
+    keras.layers.Dense(64, activation='relu'),
+    keras.layers.Dense(1)
+])
+# 모델 컴파일
+model.compile(optimizer=keras.optimizers.Adam(learning_rate=0.01), loss='mse')
+# 학습
+model.fit(X, y, epochs=500)
+# 예측
+print("x=3 예측:", model.predict(np.array([3])))   # 정답: 9
+print("x=5 예측:", model.predict(np.array([5])))   # 정답: 25
+print("x=7 예측:", model.predict(np.array([7])))   # 정답: 49 (범위 밖!)
